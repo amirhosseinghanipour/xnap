@@ -1,0 +1,98 @@
+[package]
+name = "xnap"
+version = "0.1.0"
+edition = "2024"
+description = "eXtreme Network Analysis & Packet-capture"
+license = "MIT"
+
+[features]
+default = ["pcap-backend"]
+pcap-backend = ["dep:pcap"]
+dpdk = []
+xdp = []
+
+[dependencies]
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Logging / tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Binary parsing / byte manipulation
+byteorder = "1"
+bytes = "1"
+
+# Hashing
+blake3 = "1"
+md5 = { package = "md-5", version = "0.10" }
+sha2 = "0.10"
+
+# Compression
+lz4_flex = "0.11"
+zstd = "0.13"
+
+# Concurrent data structures
+crossbeam = "0.8"
+dashmap = "6"
+parking_lot = "0.12"
+
+# Memory-mapped I/O
+memmap2 = "0.9"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Networking helpers
+pnet_packet = "0.35"
+
+# libpcap binding (optional backend)
+pcap = { version = "2", optional = true }
+
+# Linux-specific
+nix = { version = "0.29", features = ["net", "socket", "ioctl", "mman", "poll", "fs"] }
+libc = "0.2"
+
+# GeoIP
+maxminddb = "0.24"
+
+# Regex for policy DSL
+regex = "1"
+
+# Bitflags
+bitflags = "2"
+
+# UUID for flow IDs
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# IP network types
+ipnetwork = "0.20"
+
+# Signal handling
+ctrlc = "3"
+
+# Num CPUs
+num_cpus = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.release-debug]
+inherits = "release"
+debug = true
+strip = false

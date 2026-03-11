@@ -1,0 +1,8 @@
+/target
+*.pcap
+*.pcapng
+*.pcapng.lz4
+*.pcapng.zst
+*.idx
+*.mmdb
+Cargo.lock
